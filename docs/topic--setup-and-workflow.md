@@ -57,7 +57,7 @@ Tests are hermetic: they await `whenIdle()`, CDC promises or microtasks rather t
 ## 4. Development Inside the Mempart Monorepo
 
 - The package lives at `src/packages/msgmesh-store` and is a Git submodule of the mempart repository (`https://github.com/actdim/msgmesh-store.git`).
-- It is a member of the pnpm workspace (`src/pnpm-workspace.yaml` includes `packages/*`). With `link-workspace-packages=true` in `src/.npmrc`, the dev dependencies `@actdim/livestruct`, `@actdim/msgmesh` and `@actdim/utico` resolve to the sibling packages in `src/packages/`, so changes there are picked up without publishing.
+- It is a member of the pnpm workspace (`src/pnpm-workspace.yaml` includes `packages/*`). With `linkWorkspacePackages: true` in that file, the dev dependencies `@actdim/livestruct`, `@actdim/msgmesh` and `@actdim/utico` resolve to the sibling packages in `src/packages/`, so changes there are picked up without publishing.
 - Run package scripts from the package folder, or from `src/` with a filter, for example `pnpm --filter @actdim/msgmesh-store test`.
 - Versions are synchronized monorepo-wide; do not bump this package's version on its own (the root `pnpm run version:sync <version>` script updates every package together).
 - When `@actdim/livestruct` changes its engine or collection shape, run this package's `typecheck` and `test` to confirm the structural targets still match.
